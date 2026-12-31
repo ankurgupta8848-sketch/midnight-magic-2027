@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Midnight Magic — New Year 2027</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&family=Playfair+Display:wght@700;800;900&display=swap');
+:root{--gold:#ffd77a;--pink:#ff73b7;--violet:#a78bfa;--cyan:#7cecff;--white:#fff8ee}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#08091d;color:var(--white);font-family:'DM Sans',sans-serif;min-height:100vh;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(ellipse at 50% 0%,#39215d 0%,#14112f 40%,#08091d 78%)}
+#stars{position:fixed;inset:0;pointer-events:none;z-index:-1;background-image:radial-gradient(2px 2px at 20px 30px,#fff9 50%,transparent 60%),radial-gradient(1px 1px at 90px 80px,#fff8 50%,transparent 60%),radial-gradient(1.5px 1.5px at 160px 40px,#ffd77a99 50%,transparent 60%);background-size:210px 150px;opacity:.55}
+.wrap{width:min(1050px,92%);margin:auto;padding:28px 0 65px;text-align:center}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.logo{font-weight:800;letter-spacing:2px;font-size:.8rem;color:#f8dba0}.pill{border:1px solid #ffffff25;background:#ffffff0b;border-radius:99px;padding:8px 13px;font-size:.76rem;color:#d9c8f5}
+.hero{padding:54px 0 25px}.eyebrow{color:var(--gold);font-size:.76rem;letter-spacing:4px;font-weight:800;text-transform:uppercase}
+h1{font-family:'Playfair Display',serif;font-size:clamp(3.1rem,10vw,7.8rem);line-height:.92;margin:18px 0 15px;letter-spacing:-3px;background:linear-gradient(110deg,#fff6d8 5%,#ffcae4 43%,#c8b5ff 72%,#8cecff);background-clip:text;color:transparent;filter:drop-shadow(0 8px 35px #be75ff38)}
+.hero p{color:#c5badb;max-width:600px;margin:0 auto;font-size:1.04rem;line-height:1.7}
+.orbit{width:170px;height:170px;margin:28px auto 5px;position:relative;border:1px solid #ffffff20;border-radius:50%;display:grid;place-items:center;box-shadow:0 0 70px #a36aff26,inset 0 0 40px #9c72ff15}
+.orbit:before,.orbit:after{content:"";position:absolute;border:1px solid #ffffff20;border-radius:50%;inset:14px}.orbit:after{inset:-13px;border-color:#ffd77a44;transform:rotate(-28deg) scaleY(.42)}
+.orbit span{font-size:4.4rem;filter:drop-shadow(0 0 18px #ffcc72)}
+.card{background:linear-gradient(145deg,#ffffff12,#ffffff06);border:1px solid #ffffff20;border-radius:27px;padding:clamp(20px,4vw,34px);max-width:600px;margin:25px auto;box-shadow:0 25px 90px #0005;backdrop-filter:blur(16px);text-align:left}
+.card h2{text-align:center;font-size:1.45rem;margin:0 0 7px}.hint{text-align:center;color:#b7a9d1;font-size:.88rem;margin:0 0 23px}
+label{display:block;font-size:.82rem;font-weight:800;color:#e8ddfa;margin:14px 0 7px}
+input{width:100%;border:1px solid #ffffff26;background:#0e102b;color:white;border-radius:13px;padding:15px;font-size:1rem;outline:none}
+input:focus{border-color:#c29aff;box-shadow:0 0 0 3px #b88cff20}
+button{font:inherit;cursor:pointer;border:0;font-weight:800;border-radius:13px;padding:14px 18px;transition:.2s}
+button:hover{transform:translateY(-2px);filter:brightness(1.1)}
+.primary{width:100%;margin-top:20px;color:#241632;background:linear-gradient(100deg,#ffe08c,#ff9dc9 55%,#b5a0ff);box-shadow:0 10px 35px #c27aff38}
+.ghost{background:#ffffff0d;border:1px solid #ffffff25;color:#f6eaff;margin:5px}
+.hidden{display:none!important}
+.sharebox{background:#090b22;border:1px solid #ffffff20;padding:12px;border-radius:12px;overflow-wrap:anywhere;color:#d7c9f4;font-size:.82rem;margin:12px 0}
+.stage{max-width:900px;margin:32px auto;padding:30px 14px;border:1px solid #ffffff20;border-radius:28px;background:linear-gradient(160deg,#ffffff10,#ffffff04);min-height:400px;overflow:hidden}
+.to{font-size:1.35rem;font-weight:800}.to b{color:var(--gold)}.instruction{color:#bfb2d5;font-size:.9rem}
+.count{color:#ffdb92;font-weight:800;margin:14px}
+.balloons{display:flex;flex-wrap:wrap;justify-content:center;gap:15px;padding:25px 4px 15px;min-height:230px}
+.balloonWrap{height:160px;width:78px;position:relative}
+.balloon{height:100px;width:72px;border-radius:50% 50% 46% 46%;border:1px solid #ffffff70;box-shadow:inset -10px -9px 0 #0002,0 12px 30px #0005;position:relative;color:#fff;font-size:1.2rem;text-shadow:0 2px 5px #0008;animation:bob 2.5s ease-in-out infinite;padding:0}
+.balloon:after{content:"";position:absolute;bottom:-8px;left:31px;border-left:5px solid transparent;border-right:5px solid transparent;border-top:9px solid var(--tail)}
+.balloon:before{content:"";position:absolute;left:15px;top:15px;width:10px;height:25px;border-radius:50%;background:#ffffff55;transform:rotate(25deg)}
+.thread{height:55px;border-left:1px solid #cbbad7;position:absolute;top:105px;left:36px}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-13px) rotate(3deg)}}
+.burst{animation:burst .24s ease-out forwards!important;pointer-events:none}
+@keyframes burst{to{transform:scale(1.8);opacity:0;filter:blur(5px)}}
+.final{padding:25px 10px;animation:rise .8s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(30px) scale(.94)}to{opacity:1;transform:none}}
+.final h2{font:900 clamp(2.5rem,8vw,5rem)/.98 'Playfair Display',serif;margin:14px 0;background:linear-gradient(90deg,#ffe38d,#ff8dc4,#b4a0ff,#7cecff);background-clip:text;color:transparent}
+.final p{color:#ded3ee;line-height:1.7;max-width:570px;margin:12px auto}
+.from{font-weight:800;color:var(--gold);font-size:1.2rem;margin-top:20px}
+.firework{position:fixed;width:5px;height:5px;border-radius:50%;pointer-events:none;z-index:9;box-shadow:0 0 12px currentColor;animation:boom 1s ease-out forwards}
+@keyframes boom{0%{transform:translate(0,0) scale(.4);opacity:1}100%{transform:translate(var(--x),var(--y)) scale(0);opacity:0}}
+.conf{position:fixed;top:-15px;width:8px;height:13px;z-index:10;pointer-events:none;animation:drop linear forwards}
+@keyframes drop{to{transform:translateY(110vh) rotate(800deg);opacity:.1}}
+.footer{margin-top:38px;color:#8f83a8;font-size:.78rem;letter-spacing:.5px}
+@media(max-width:520px){.top{align-items:flex-start}.pill{max-width:150px}.hero{padding-top:40px}.card{border-radius:21px}.stage{padding:23px 8px}}
+</style>
+</head>
+<body><div id="stars"></div>
+<div class="wrap">
+ <div class="top"><div class="logo">✦ MIDNIGHT MAGIC</div><div class="pill">A little surprise for someone special</div></div>
+ <header class="hero">
+  <div class="eyebrow">A brand new beginning</div>
+  <h1>Make it<br>MAGICAL.</h1>
+  <p>Ek naam. Ek special surprise. Aur naye saal ki dher saari khushiyan. Apne favourite person ke liye ek magical New Year wish banaiye.</p>
+  <div class="orbit"><span>🎆</span></div>
+ </header>
+ <section class="card" id="creator">
+  <h2>✨ Create a magical wish</h2><p class="hint">Details bhariye aur apna personal surprise link banaiye.</p>
+  <label for="sender">YOUR NAME</label><input id="sender" maxlength="35" value="Ankur Gupta" placeholder="Aapka naam">
+  <label for="receiver">SEND TO</label><input id="receiver" maxlength="35" placeholder="Dost / teacher ka naam">
+  <button class="primary" id="make">CREATE MY SURPRISE&nbsp; ✨</button>
+  <div id="shareArea" class="hidden" style="margin-top:20px;text-align:center">
+   <div style="color:#ffdb92;font-weight:800">Your magical link is ready!</div><div class="sharebox" id="url"></div>
+   <button class="ghost" id="copy">Copy link</button><button class="ghost" id="share">Share</button><button class="ghost" id="preview">Preview</button>
+   <p class="hint" style="margin:10px 0 0">Internet par publish karne ke baad hi ye link doosron ke device par khulega.</p>
+  </div>
+ </section>
+ <section class="stage hidden" id="stage">
+  <div class="to" id="to"></div><p class="instruction" id="instruction">Surprise unlock karne ke liye har balloon pop kijiye!</p>
+  <div class="count" id="count"></div><div class="balloons" id="balloons"></div>
+  <div class="final hidden" id="final">
+   <div style="font-size:2.4rem">🎇 ✨ 🥂 ✨ 🎇</div>
+   <h2>HAPPY NEW<br>YEAR 2027!</h2>
+   <p>Naya saal aapki zindagi mein naye sapne, nayi umeedein, success aur dher saari khushiyan lekar aaye. Aapka har din special ho! 💖</p>
+   <div class="from" id="from"></div><div style="font-size:2.7rem;margin-top:15px">🎊 🎈 🌟 🎉</div>
+  </div>
+ </section>
+ <div class="footer">MADE WITH ❤️ · SPREAD JOY · WELCOME 2027</div>
+</div>
+<script>
+const $=x=>document.getElementById(x),q=new URLSearchParams(location.search);
+const colors=['#ff5b9e','#8c65ff','#24bce8','#ffae42','#35c99b','#e36bd0','#6479ef','#ff795e','#e5c34f'];
+function name(v,f){return (v||'').trim().slice(0,35)||f}
+function linkFor(a,b){let u=new URL(location.href);u.search='';u.searchParams.set('from',a);u.searchParams.set('to',b);return u.href}
+function confetti(n=90){for(let i=0;i<n;i++){let e=document.createElement('i');e.className='conf';e.style.left=Math.random()*100+'vw';e.style.background=colors[i%colors.length];e.style.animationDuration=(2.4+Math.random()*3)+'s';e.style.animationDelay=Math.random()*.7+'s';document.body.append(e);setTimeout(()=>e.remove(),6000)}}
+function fireworks(n=5){for(let j=0;j<n;j++){setTimeout(()=>{let cx=15+Math.random()*70,cy=12+Math.random()*38;for(let i=0;i<28;i++){let e=document.createElement('i');e.className='firework';e.style.left=cx+'vw';e.style.top=cy+'vh';e.style.color=colors[(i+j)%colors.length];let a=i*Math.PI*2/28,r=45+Math.random()*70;e.style.setProperty('--x',Math.cos(a)*r+'px');e.style.setProperty('--y',Math.sin(a)*r+'px');document.body.append(e);setTimeout(()=>e.remove(),1100)}},j*230)}}
+function show(from,to){
+ $('creator').classList.add('hidden');$('stage').classList.remove('hidden');$('to').innerHTML='A special surprise for <b></b> 💝';$('to').querySelector('b').textContent=to;
+ $('instruction').textContent='Ek-ek balloon pop kijiye aur apna surprise unlock kijiye!';$('final').classList.add('hidden');
+ let area=$('balloons');area.innerHTML='';let count=Math.min(15,Math.max(1,[...to.replace(/\s/g,'')].length)),done=0;
+ $('count').textContent=count+' balloons waiting for you 🎈';
+ for(let i=0;i<count;i++){let w=document.createElement('div');w.className='balloonWrap';let b=document.createElement('button');b.className='balloon';b.type='button';b.textContent='🎈';b.style.background=colors[i%colors.length];b.style.setProperty('--tail',colors[i%colors.length]);b.style.animationDelay=i*.12+'s';b.setAttribute('aria-label','Pop balloon');
+ let t=document.createElement('div');t.className='thread';w.append(b,t);area.append(w);
+ b.onclick=()=>{if(b.classList.contains('burst'))return;b.classList.add('burst');done++;confetti(12);$('count').textContent=(count-done)+' balloons remaining';setTimeout(()=>{w.remove();if(done===count){$('instruction').textContent='SURPRISE UNLOCKED!';$('count').textContent='You did it! 🎉';$('final').classList.remove('hidden');$('from').textContent='With warm wishes, '+from+' ki taraf se ❤️';confetti(180);fireworks(9)}},230)}}
+ confetti(35);fireworks(4);
+}
+$('make').onclick=()=>{let a=name($('sender').value,'Ankur Gupta'),b=name($('receiver').value,'My Friend'),u=linkFor(a,b);$('url').textContent=u;$('shareArea').classList.remove('hidden');$('copy').dataset.url=u;$('share').dataset.url=u};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('copy').dataset.url);$('copy').textContent='Copied ✓'}catch(e){$('url').textContent='Select this link and press Ctrl+C: '+$('copy').dataset.url}};
+$('share').onclick=async()=>{let u=$('share').dataset.url;if(navigator.share){try{await navigator.share({title:'Midnight Magic 2027',text:'A special New Year surprise for you 🎉',url:u})}catch(e){}}else{try{await navigator.clipboard.writeText(u);$('share').textContent='Copied ✓'}catch(e){}}};
+$('preview').onclick=()=>show(name($('sender').value,'Ankur Gupta'),name($('receiver').value,'My Friend'));
+if(q.has('to'))show(name(q.get('from'),'Ankur Gupta'),name(q.get('to'),'My Friend'));
+</script></body></html>
